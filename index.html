@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your people, supercharged.</title>
+  <title>Simply3 — Small pods. High attention.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -57,6 +57,21 @@
       text-decoration: none;
       letter-spacing: -0.01em;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .logo-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--blue);
+      margin-left: 1px;
+      flex-shrink: 0;
+      align-self: flex-end;
+      margin-bottom: 1px;
     }
 
     .nav-status {
@@ -969,6 +984,197 @@
     }
 
     /* ─── RESPONSIVE ─── */
+    /* ─── MODAL ─── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90svh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      padding: 2.5rem;
+    }
+
+    .modal-backdrop.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: var(--off);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .modal-close:hover { background: var(--rule); }
+
+    .modal-header { margin-bottom: 2rem; }
+
+    .modal-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .modal-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .app-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .optional {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--off);
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+      resize: none;
+      width: 100%;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: var(--rule); }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--blue);
+      background: var(--white);
+    }
+
+    .char-count {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .form-submit {
+      width: 100%;
+      justify-content: center;
+      margin-top: 0.5rem;
+      padding: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .modal-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+      padding: 2rem 0;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #E6F4EA;
+      color: #1A6830;
+      font-size: 1.4rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-success h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-success p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 340px;
+    }
+
+    @media (max-width: 500px) {
+      .modal { padding: 1.75rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 900px) {
       .principle-split { grid-template-columns: 1fr; gap: 2.5rem; padding: 5rem 2rem; }
       .principle-split.reverse { direction: ltr; }
@@ -995,27 +1201,20 @@
 
   <!-- NAV -->
   <nav class="nav">
-    <a href="#" class="nav-logo">Your Firm</a>
-    <div class="nav-status">
-      <span class="status-dot"></span>
-      3 active clients · spots open
-    </div>
+    <a href="#" class="nav-logo">Simply3<span class="logo-dot"></span></a>
     <ul class="nav-links">
       <li><a href="#solutions">What we do</a></li>
       <li><a href="#process">How we work</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#fit">Is it a fit?</a></li>
     </ul>
-    <a href="#contact" class="nav-btn">Let's talk</a>
   </nav>
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-chip"><span class="chip-dot"></span> AI-powered · Flat rate · Spots open</div>
     <h1 class="hero-headline">Your people,<br><span class="hl">supercharged.</span></h1>
-    <p class="hero-sub">We build the AI tools and systems that make your team unstoppable, not tools that replace them. One project, done really well, at a price you can predict.</p>
+    <p class="hero-sub">We build AI tools and systems that make your team unstoppable, not tools that replace them. Small pods, high attention, one project done really well at a price you can predict.</p>
     <div class="hero-actions">
-      <a href="#contact" class="btn-primary">Start a project</a>
       <a href="#solutions" class="btn-ghost">See how it works →</a>
     </div>
   </section>
@@ -1027,8 +1226,8 @@
       <span class="stat-label">Flat rate per month.<br>No surprises.</span>
     </div>
     <div class="stat">
-      <span class="stat-value">1<span class="unit">×</span></span>
-      <span class="stat-label">One project per client,<br>done really well.</span>
+      <span class="stat-value">3<span class="unit">×</span></span>
+      <span class="stat-label">Max clients per person.<br>Not a number we'd ever exceed.</span>
     </div>
     <div class="stat">
       <span class="stat-value"><span class="unit">&lt;</span>2w</span>
@@ -1117,8 +1316,8 @@
     <div class="principle-split reveal">
       <div class="p-text">
         <span class="label">03. Focus</span>
-        <h2>One project.<br>Done really<br>well.</h2>
-        <p>We take one project per client and we nail it. Your project gets every idea, every hour, every sprint, not a tenth of us, not a junior bench. We're not done until it's something you're genuinely proud of.</p>
+        <h2>Small pods.<br>High attention.<br>Always.</h2>
+        <p>Every person at Simply3 works with a maximum of 3 clients. That's it. We're not built to scale for profit. We're built so that every client gets someone who actually knows their business, cares about the outcome, and shows up fully. When that number's full, we say no.</p>
       </div>
       <div class="p-visual vis-focus">
         <div class="focus-ring-wrap">
@@ -1227,12 +1426,11 @@
     <span class="label">Ready when you are</span>
     <h2>One project.<br>Let's make it<br><span class="hl">count.</span></h2>
     <p>Tell us what you're working on. If it's a good fit, we'll figure out how to make something real, fast.</p>
-    <a href="mailto:hello@yourfirm.com" class="btn-primary">Start the conversation</a>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <span class="footer-brand">Your Firm</span>
+    <span class="footer-brand">Simply3</span>
     <ul class="footer-links">
       <li><a href="#solutions">What we do</a></li>
       <li><a href="#process">Process</a></li>
@@ -1240,8 +1438,59 @@
       <li><a href="#fit">Is it a fit?</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <span class="footer-copy">© 2026 Your Firm. All rights reserved.</span>
+    <span class="footer-copy">© 2026 Simply3. Small pods. High attention.</span>
   </footer>
+
+  <!-- APPLICATION MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
+    <div class="modal" id="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+
+      <div class="modal-body" id="modalBody">
+        <div class="modal-header">
+          <h2 class="modal-title">Apply to work<br>with Simply3<span class="logo-dot" style="width:6px;height:6px;margin-bottom:2px;"></span></h2>
+          <p class="modal-sub">We review every application personally. If it's a good fit, we'll reach out within 48 hours.</p>
+        </div>
+
+        <form class="app-form" id="appForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="firstName">First name</label>
+              <input type="text" id="firstName" placeholder="Jane" required>
+            </div>
+            <div class="form-field">
+              <label for="lastName">Last name</label>
+              <input type="text" id="lastName" placeholder="Smith" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="jane@company.com" required>
+          </div>
+          <div class="form-field">
+            <label for="company">Company</label>
+            <input type="text" id="company" placeholder="Acme Inc." required>
+          </div>
+          <div class="form-field">
+            <label for="website">Company website <span class="optional">optional</span></label>
+            <input type="url" id="website" placeholder="https://acme.com">
+          </div>
+          <div class="form-field">
+            <label for="about">What do you need built?</label>
+            <textarea id="about" maxlength="250" rows="4" placeholder="Tell us the one thing that would change how your team works every day..." required oninput="updateCount(this)"></textarea>
+            <div class="char-count"><span id="charCount">0</span> / 250</div>
+          </div>
+          <button type="submit" class="btn-primary form-submit">Submit application</button>
+        </form>
+      </div>
+
+      <div class="modal-success" id="modalSuccess">
+        <div class="success-icon">✓</div>
+        <h3>Application received.</h3>
+        <p>We'll review it personally and get back to you within 48 hours. If it's a fit, we'll set up a quick call.</p>
+      </div>
+    </div>
+  </div>
 
   <script>
     // Scroll reveal for .reveal elements
@@ -1283,6 +1532,33 @@
     if (people) {
       people.querySelectorAll('.bar-fill').forEach(b => b.style.animationPlayState = 'paused');
       barObs.observe(people);
+    }
+
+    // Modal
+    function openModal(e) {
+      e.preventDefault();
+      document.getElementById('modalBackdrop').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function updateCount(el) {
+      document.getElementById('charCount').textContent = el.value.length;
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      document.getElementById('modalBody').style.display = 'none';
+      const success = document.getElementById('modalSuccess');
+      success.style.display = 'flex';
     }
 
     // Nav scroll
